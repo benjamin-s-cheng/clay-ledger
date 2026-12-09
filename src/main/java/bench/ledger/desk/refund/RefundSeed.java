@@ -1,0 +1,50 @@
+package bench.ledger.desk.refund;
+
+import org.springframework.boot.CommandLineRunner;
+import org.springframework.stereotype.Component;
+
+@Component
+public class RefundSeed implements CommandLineRunner {
+    private final RefundService service;
+    private final RefundRepository repository;
+
+    public RefundSeed(RefundService service, RefundRepository repository) {
+        this.service = service;
+        this.repository = repository;
+    }
+
+    @Override
+    public void run(String... args) {
+        if (repository.count() > 0) {
+            return;
+        }
+        save("refund-clay-01", "refund request 1", "refund", "Seeded refund request 1 for clay.", 2);
+        save("refund-clay-02", "refund request 2", "refund", "Seeded refund request 2 for clay.", 3);
+        save("refund-clay-03", "refund request 3", "refund", "Seeded refund request 3 for clay.", 4);
+        save("refund-clay-04", "refund request 4", "refund", "Seeded refund request 4 for clay.", 5);
+        save("refund-clay-05", "refund request 5", "refund", "Seeded refund request 5 for clay.", 1);
+        save("refund-clay-06", "refund request 6", "refund", "Seeded refund request 6 for clay.", 2);
+        save("refund-clay-07", "refund request 7", "refund", "Seeded refund request 7 for clay.", 3);
+        save("refund-clay-08", "refund request 8", "refund", "Seeded refund request 8 for clay.", 4);
+        save("refund-clay-09", "refund request 9", "refund", "Seeded refund request 9 for clay.", 5);
+        save("refund-clay-10", "refund request 10", "refund", "Seeded refund request 10 for clay.", 1);
+        save("refund-clay-11", "refund request 11", "refund", "Seeded refund request 11 for clay.", 2);
+        save("refund-clay-12", "refund request 12", "refund", "Seeded refund request 12 for clay.", 3);
+        save("refund-clay-13", "refund request 13", "refund", "Seeded refund request 13 for clay.", 4);
+        save("refund-clay-14", "refund request 14", "refund", "Seeded refund request 14 for clay.", 5);
+        save("refund-clay-15", "refund request 15", "refund", "Seeded refund request 15 for clay.", 1);
+        save("refund-clay-16", "refund request 16", "refund", "Seeded refund request 16 for clay.", 2);
+        save("refund-clay-17", "refund request 17", "refund", "Seeded refund request 17 for clay.", 3);
+        save("refund-clay-18", "refund request 18", "refund", "Seeded refund request 18 for clay.", 4);
+        save("refund-clay-19", "refund request 19", "refund", "Seeded refund request 19 for clay.", 5);
+        save("refund-clay-20", "refund request 20", "refund", "Seeded refund request 20 for clay.", 1);
+        save("refund-clay-21", "refund request 21", "refund", "Seeded refund request 21 for clay.", 2);
+        save("refund-clay-22", "refund request 22", "refund", "Seeded refund request 22 for clay.", 3);
+        save("refund-clay-23", "refund request 23", "refund", "Seeded refund request 23 for clay.", 4);
+        save("refund-clay-24", "refund request 24", "refund", "Seeded refund request 24 for clay.", 5);
+    }
+
+    private void save(String externalId, String title, String lane, String detail, int priority) {
+        service.save(new RefundCommand(externalId, title, lane, detail, true, priority));
+    }
+}
